@@ -1,0 +1,53 @@
+@model ProjectTrackerPro.ViewModels.ProjectFormViewModel
+
+<h2>Edit Project</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Project.ProjectId" />
+
+    <div class="mb-3">
+        <label>Title</label>
+        <input asp-for="Project.Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea asp-for="Project.Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Status</label>
+        <select asp-for="Project.Status" asp-items="Html.GetEnumSelectList<ProjectTrackerPro.Models.ProjectStatus>()"
+                class="form-control">
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Assign To</label>
+        <select asp-for="Project.AssignedToId"     asp-items="Model.Users"     class="form-control">
+        </select>
+    </div>
+
+    <button class="btn btn-primary">Update</button>
+</form>
+
+<hr />
+<h5>Tasks</h5>
+
+<ul class="list-group mb-3">
+    @foreach (var task in Model.Project.Tasks)
+    {
+        <li class="list-group-item">
+            @(task.IsCompleted ? "✅" : "⬜") @task.Title
+        </li>
+    }
+</ul>
+
+<form asp-controller="Tasks" asp-action="Create" method="post">
+    <input type="hidden" name="projectId" value="@Model.Project.ProjectId" />
+    <div class="input-group">
+        <input name="title" class="form-control" placeholder="New task" />
+        <button class="btn btn-outline-primary">Add</button>
+    </div>
+</form>

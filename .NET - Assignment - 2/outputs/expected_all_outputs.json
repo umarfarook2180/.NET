@@ -1,0 +1,20 @@
+{
+  "newtonsoft": {
+    "Title": "Clean Code",
+    "Author": "Robert C. Martin",
+    "PublishedYear": 2008,
+    "Isbn": "978-0132350884"
+  },
+  "systemTextDefault": {
+    "Title": "Clean Code",
+    "Author": "Robert C. Martin",
+    "PublishedYear": 2008,
+    "Isbn": "978-0132350884"
+  },
+  "systemTextCamelCase": {
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "publishedYear": 2008,
+    "isbn": "978-0132350884"
+  }
+}

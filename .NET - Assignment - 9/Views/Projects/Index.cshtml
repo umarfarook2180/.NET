@@ -1,0 +1,37 @@
+@model IEnumerable<ProjectTracker.Models.Project>
+
+@{
+    ViewData["Title"] = "Projects";
+}
+
+<h2>Projects</h2>
+
+<a asp-action="Create" class="btn btn-primary">Create New Project</a>
+
+<br /><br />
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var project in Model)
+    {
+        <tr>
+            <td>@project.Title</td>
+            <td>@project.Description</td>
+            <td>
+                <a asp-action="Delete"
+                   asp-route-id="@project.Id"
+                   class="btn btn-danger btn-sm">
+                    Delete
+                </a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

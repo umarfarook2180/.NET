@@ -1,0 +1,15 @@
+
+@model StudentCourseApp_MVC_net10.ViewModels.StudentFormViewModel
+@{
+    ViewData["Title"] = "Create";
+}
+<h2>Create Student</h2>
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    @Html.Partial("_Form", Model)
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

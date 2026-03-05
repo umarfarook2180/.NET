@@ -1,0 +1,14 @@
+[
+  {
+    "Id": "11111111-1111-1111-1111-111111111111",
+    "Name": "Alice Johnson",
+    "Email": "alice.johnson@example.com",
+    "Phone": "+91-98765-43210"
+  },
+  {
+    "Id": "22222222-2222-2222-2222-222222222222",
+    "Name": "Bob Singh",
+    "Email": "bob.singh@example.com",
+    "Phone": "+91-91234-56789"
+  }
+]

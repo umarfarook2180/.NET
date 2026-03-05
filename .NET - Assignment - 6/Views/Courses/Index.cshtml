@@ -1,0 +1,12 @@
+
+@model IEnumerable<StudentCourseApp_MVC_net10.Models.Course>
+@{
+    ViewData["Title"] = "Courses";
+}
+<h2>Courses</h2>
+<ul class="list-group">
+@foreach (var c in Model)
+{
+    <li class="list-group-item"><strong>@c.Title</strong> - @c.Description</li>
+}
+</ul>

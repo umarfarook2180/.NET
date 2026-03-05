@@ -1,0 +1,69 @@
+@model List<ProjectTrackerPro.Models.Project>
+
+<h2 class="mb-3">Projects</h2>
+
+@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+{
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        + Add Project
+    </a>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Assigned To</th>
+                    <th style="width: 180px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var project in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@project.Title</td>
+                    <td>
+                        <span class="badge 
+                            @(project.Status.ToString() == "Completed" ? "bg-success" :
+                              project.Status.ToString() == "InProgress" ? "bg-warning text-dark" :
+                              "bg-secondary")">
+                            @project.Status
+                        </span>
+                    </td>
+                    <td>@project.AssignedTo?.Email</td>
+                    <td>
+                        @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                        {
+                            <a asp-action="Edit"
+                               asp-route-id="@project.ProjectId"
+                               class="btn btn-sm btn-outline-warning me-1">
+                                Edit
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@project.ProjectId"
+                               class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">View only</span>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+{
+    <a asp-action="ExportExcel" class="btn btn-outline-success mb-3 ms-2">
+        Export to Excel
+    </a>
+}

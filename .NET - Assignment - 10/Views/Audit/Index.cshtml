@@ -1,0 +1,19 @@
+@model List<ProjectTrackerPro.Models.AuditLog>
+
+<h3>Audit Logs</h3>
+
+<table class="table table-striped">
+    <tr>
+        <th>User</th>
+        <th>Action</th>
+        <th>Time</th>
+    </tr>
+@foreach (var log in Model)
+{
+    <tr>
+        <td>@log.UserEmail</td>
+        <td>@log.Action</td>
+        <td>@log.Timestamp</td>
+    </tr>
+}
+</table>

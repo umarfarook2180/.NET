@@ -1,0 +1,11 @@
+/* Custom look & feel */
+:root{ --brand: #6f42c1; --brand-2: #20c997; }
+.glassy{ background: rgba(255,255,255,.75); backdrop-filter: saturate(150%) blur(6px); }
+.hero{ background: linear-gradient(135deg, rgba(111,66,193,.12), rgba(32,201,151,.12)); border-radius: 1rem; }
+.status-planned{ background-color: #e9ecef; color:#495057; }
+.status-in-progress{ background-color: #0d6efd; }
+.status-on-hold{ background-color: #ffc107; color:#212529; }
+.status-completed{ background-color: #20c997; }
+footer{ background: linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,0)); }
+:focus-visible{ outline: 3px solid var(--brand-2); outline-offset: 2px; }
+.h-140{ height:140px; }

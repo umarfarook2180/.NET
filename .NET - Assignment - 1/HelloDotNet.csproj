@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Sdk attribute selects the .NET build logic, compiler tasks, and default items for console apps. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType> <!-- Console application that produces an executable -->
+    <TargetFramework>net10.0</TargetFramework> <!-- This is the target framework -->
+    <ImplicitUsings>enable</ImplicitUsings> <!-- Automatically include common namespaces (System, etc.) -->
+    <Nullable>enable</Nullable> <!-- Enable nullable reference types for better null-safety -->
+  </PropertyGroup>
+</Project>

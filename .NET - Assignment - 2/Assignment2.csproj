@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Authors>Umar Farook</Authors> <!-- The primary developer or team responsible for the project -->
+    <Company>MAQ Software</Company> <!-- Organization owning/distributing the app -->
+    <TrainingGroup>DotNetBootcamp</TrainingGroup> <!-- Custom metadata for training/demo -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Newtonsoft.Json is added via NuGet for comparison -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+</Project>

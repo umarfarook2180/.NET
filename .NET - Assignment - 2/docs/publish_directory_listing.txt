@@ -1,0 +1,11 @@
+# Typical `dotnet publish` Output (framework-dependent)
+
+When you run `dotnet publish -c Release -o ./publish`, you will commonly see:
+
+- **YourApp.dll** – The main assembly for your app.
+- **YourApp.deps.json** – Dependency graph; used by the host to resolve assemblies.
+- **YourApp.runtimeconfig.json** – Runtime configuration (framework & GC settings).
+- **refs/** – Reference assemblies used at runtime for compilation contexts.
+- **[platform executable]** – On some targets, an executable shim (e.g., Windows .exe) may be produced.
+
+> If you publish **self-contained** (e.g., add `-r win-x64 --self-contained true`), the folder will also include the .NET runtime files.

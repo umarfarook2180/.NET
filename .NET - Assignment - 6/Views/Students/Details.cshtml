@@ -1,0 +1,11 @@
+
+@model StudentCourseApp_MVC_net10.ViewModels.StudentDetailsViewModel
+@{
+    ViewData["Title"] = "Student Details";
+}
+<h2>@Model.Student.Name</h2>
+<p><strong>Email:</strong> @Model.Student.Email</p>
+<p><strong>Enrollment Date:</strong> @Model.Student.EnrollmentDate.ToString("yyyy-MM-dd")</p>
+<h4>Enrolled Courses</h4>
+@await Html.PartialAsync("_CourseList", Model.Courses)
+<a class="btn btn-secondary" asp-action="Index">Back to List</a>

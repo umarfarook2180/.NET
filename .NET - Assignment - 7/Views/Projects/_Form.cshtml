@@ -1,0 +1,34 @@
+@model MvcRoutingDynamicInteraction_net10.Models.Project
+<div class="row g-3">
+  <div class="col-md-7">
+    <div class="form-floating mb-3">
+      <input asp-for="Title" class="form-control" placeholder="Project title" />
+      <label asp-for="Title"></label>
+      <span class="text-danger" asp-validation-for="Title"></span>
+    </div>
+    <div class="form-floating mb-3">
+      <textarea asp-for="Description" class="form-control h-140" placeholder="Description"></textarea>
+      <label asp-for="Description"></label>
+      <span class="text-danger" asp-validation-for="Description"></span>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="form-floating mb-3">
+      <input asp-for="StartDate" class="form-control" type="date" />
+      <label asp-for="StartDate"></label>
+      <span class="text-danger" asp-validation-for="StartDate"></span>
+    </div>
+    <div class="form-floating mb-3">
+      <input asp-for="Budget" class="form-control" placeholder="0" />
+      <label asp-for="Budget"></label>
+      <span class="text-danger" asp-validation-for="Budget"></span>
+    </div>
+    <div class="form-floating mb-3">
+      <select asp-for="Status" class="form-select" asp-items="@(new SelectList(new[] { "Planned", "In Progress", "On Hold", "Completed" }))"></select>
+      <label asp-for="Status"></label>
+      <span class="text-danger" asp-validation-for="Status"></span>
+    </div>
+  </div>
+</div>
+
+

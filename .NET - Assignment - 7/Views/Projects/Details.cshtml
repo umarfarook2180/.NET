@@ -1,0 +1,28 @@
+@model MvcRoutingDynamicInteraction_net10.Models.Project
+@{
+    ViewData["Title"] = $"Details · {Model.Title}";
+}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h2 class="mb-0">@Model.Title</h2>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil-square"></i> Edit</a>
+    <a class="btn btn-primary" asp-action="Index"><i class="bi bi-arrow-left"></i> Back</a>
+  </div>
+</div>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-8">
+        <p class="lead">@(!string.IsNullOrWhiteSpace(Model.Description) ? Model.Description : "No description")</p>
+      </div>
+      <div class="col-md-4">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex justify-content-between"><span>Status</span><span class="badge rounded-pill status-@Model.Status.Replace(" ", "-").ToLower()">@Model.Status</span></li>
+          <li class="list-group-item d-flex justify-content-between"><span>Start Date</span><span>@Model.StartDate.ToString("MMM dd, yyyy")</span></li>
+          <li class="list-group-item d-flex justify-content-between"><span>Budget</span><span>@Model.Budget.ToString("C")</span></li>
+          <li class="list-group-item d-flex justify-content-between"><span>Id</span><span>@Model.Id</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

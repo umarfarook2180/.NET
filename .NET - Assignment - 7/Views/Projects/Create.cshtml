@@ -1,0 +1,15 @@
+@model MvcRoutingDynamicInteraction_net10.Models.Project
+@{
+    ViewData["Title"] = "Add Project";
+}
+<h2 class="mb-3">Add Project</h2>
+<form asp-action="Create" method="post" class="needs-validation" novalidate>
+  <partial name="_Form" />
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle"></i> Save</button>
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-x-circle"></i> Cancel</a>
+  </div>
+</form>
+@section Scripts{
+  <partial name="_ValidationScriptsPartial" />
+}
